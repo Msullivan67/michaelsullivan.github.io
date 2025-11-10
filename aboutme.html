@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <button id="music-toggle" class="music-btn">🔊</button>
+
+<audio id="bg-music" src="background/puh puh puh.m4a" loop autoplay muted></audio>
+
+
+<script>
+const music = document.getElementById("bg-music");
+const btn = document.getElementById("music-toggle");
+
+const savedTime = localStorage.getItem("musicTime");
+if (savedTime) {
+  music.currentTime = parseFloat(savedTime);
+}
+
+music.muted = true;
+music.play();
+
+let firstClick = true;
+
+btn.addEventListener("click", () => {
+  if (music.paused) {
+    music.play();
+    if (firstClick) {
+      music.muted = false;
+      firstClick = false;
+    }
+    btn.textContent = "🔊";
+  } else {
+    music.pause();
+    btn.textContent = "🔇";
+  }
+});
+
+window.addEventListener("beforeunload", () => {
+  localStorage.setItem("musicTime", music.currentTime);
+});
+</script>
+ <div>Clicks: <span id="click-count" class="counter">0</span></div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Me</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/aboutme.css">
+  <script src="js/script.js" defer></script>
+  <link rel="icon"  href="images/Neon MS Monogram Design.png">
+    <link rel="stylesheet" href="css/music.css"/>
+    <script src="js/settings.js" defer></script>
+  <link rel="stylesheet" href="css/settings.css"/>
+   <script src="js/click-sound.js" defer></script>
+   <script src="js/points.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1 class="shine">About Me</h1>
+    <nav>
+      <ul>
+        <li class="underline" id="glow"><a href="index.html">Home</a></li>
+        <li class="underline" id="glow"><a href="aboutme.html" class="active">About Me</a></li>
+        <li class="underline" id="glow"><a href="store.html">Store</a></li>
+        <li class="underline" id="glow"><a href="contact.html">Contact</a></li>
+        <li class="underline" id="glow"><a href="settings.html">Settings</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="AboutMeContent">
+    <h2>My Hobbies</h2>
+    <figure>
+
+    </figure>
+    <p>     Swimming has been a big part of my life for over 10 years. I’ve competed all four years of high school, with my strongest strokes being butterfly and freestyle. I love the challenge of pushing myself in the pool and I’m hoping to continue swimming in college. It’s taught me a lot about discipline, hard work, and staying focused on long-term goals lessons I carry into everything I do. Swim team friends are some of the closest bonds you can have, they’re the people who wake up early with you for practice, cheer you on during tough meets, and celebrate every personal best like it’s their own. Spending so much time training side by side, sharing laughs during dryland workouts, and supporting each other through wins and losses creates a strong sense of trust and teamwork. Whether it's early morning swims or late-night bus rides home, those shared experiences build friendships that often last far beyond the season. Swim team friends don’t just understand the sport, they understand you.
+<br>
+When I’m not swimming or doing school, I enjoy playing video games and spending time with friends. I like to think of myself as a friendly, funny person who’s always up for a challenge. Whether it’s solving a tough coding problem or racing to beat a personal best, I’m always looking for ways to grow, improve, and connect with others who share my passions. I also like camping with my family. It is a special way to spend time together, away from screens and busy schedules. Whether it's sitting around the campfire or hiking through the woods, every moment feels like an adventure. It’s a chance to relax, laugh, and make lasting memories in the great outdoors.
+</p>
+  </section>
+  <blockquote>
+This is my stats <a href="https://www.swimcloud.com/swimmer/3081898/">Swim Cloud</a><br>  
+  </blockquote>
+<br>
+  <footer>
+    <p>2025 My Portfolio</p>
+  </footer>
+</body>
+</html>

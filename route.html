@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <button id="music-toggle" class="music-btn">🔊</button>
+
+<audio id="bg-music" src="background/puh puh puh.m4a" loop autoplay muted></audio>
+
+
+<script>
+const music = document.getElementById("bg-music");
+const btn = document.getElementById("music-toggle");
+
+const savedTime = localStorage.getItem("musicTime");
+if (savedTime) {
+  music.currentTime = parseFloat(savedTime);
+}
+
+music.muted = true;
+music.play();
+
+let firstClick = true;
+
+btn.addEventListener("click", () => {
+  if (music.paused) {
+    music.play();
+    if (firstClick) {
+      music.muted = false;
+      firstClick = false;
+    }
+    btn.textContent = "🔊";
+  } else {
+    music.pause();
+    btn.textContent = "🔇";
+  }
+});
+
+window.addEventListener("beforeunload", () => {
+  localStorage.setItem("musicTime", music.currentTime);
+});
+</script>
+ <div>Clicks: <span id="click-count" class="counter">0</span></div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Packege Route</title>
+  <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/route.css">
+    <link href="css/animations.css" rel="stylesheet" />
+   <link rel="icon"  href="images/Neon MS Monogram Design.png">
+   <link rel="stylesheet" href="css/styles.css">
+     <link rel="stylesheet" href="css/music.css"/>
+      <script src="js/click-sound.js" defer></script>
+      <script src="js/points.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1 class="shine">Package Route</h1>
+    <nav>
+      <ul>
+        <li class="underline" id="glow"><a href="index.html">Home</a></li>
+        <li class="underline" id="glow"><a href="aboutme.html" class="active">About Me</a></li>
+        <li class="underline" id="glow"><a href="store.html">Store</a></li>
+        <li class="underline" id="glow"><a href="contact.html">Contact</a></li>
+        <li class="underline" id="glow"><a href="settings.html">Settings</a></li>
+      </ul>
+    </nav>
+  </header>
+<section class="two-column">
+
+<img src="images/Screenshot 2025-10-24 130838.png" alt="A picture of route" id="route" />
+
+
+<h1>Mailman Gary:</h1>
+<img src="images/Untitled.png" alt="A picture of mailman" id="mailman" />
+
+</section>
+<a href="payment.html"><button id="back-btn" class="grow" type="button">Back</button></a>
+
+<footer>
+    <p>2025 My Portfolio | Designed by Me</p>
+  </footer>
+</body>
+</html>
+<a href="route.html"><button id="route-btn" class="grow" type="button">See Route Package Takes</button></a>

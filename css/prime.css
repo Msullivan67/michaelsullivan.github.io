@@ -1,0 +1,27 @@
+@charset "utf-8";
+
+
+
+
+#mailman {
+    max-width: 450px;
+    max-height: 450px;
+    max-width: 100%;
+  border-radius: 8px;
+}
+
+#back-btn {
+  display: block;
+  margin: 2rem auto;
+  padding: 0.75rem 2rem;
+  background-color: #0078ff;
+  color: black;
+  font-weight: bold;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  text-decoration: none;
+}
+

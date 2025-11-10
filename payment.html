@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"> <button id="music-toggle" class="music-btn">🔊</button> <audio id="bg-music"
+    src="background/puh puh puh.m4a" loop autoplay muted></audio>
+<script> const music = document.getElementById("bg-music"); const btn = document.getElementById("music-toggle"); const savedTime = localStorage.getItem("musicTime"); if (savedTime) { music.currentTime = parseFloat(savedTime); } music.muted = true; music.play(); let firstClick = true; btn.addEventListener("click", () => { if (music.paused) { music.play(); if (firstClick) { music.muted = false; firstClick = false; } btn.textContent = "🔊"; } else { music.pause(); btn.textContent = "🔇"; } }); window.addEventListener("beforeunload", () => { localStorage.setItem("musicTime", music.currentTime); }); </script>
+<div>Clicks: <span id="click-count" class="counter">0</span></div>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Payment Form</title>
+    <link href="css/payment.css" rel="stylesheet" />
+    <link href="css/sb_forms.css" rel="stylesheet" />
+    <link href="css/sb_validate.css" rel="stylesheet" />
+    <script src="js/store.js" defer></script>
+    <link rel="stylesheet" href="css/print.css" media="print">
+    <link href="css/animations.css" rel="stylesheet" />
+    <link rel="icon" href="images/Neon MS Monogram Design.png">
+    <link rel="stylesheet" href="css/music.css" />
+    <script src="js/settings.js" defer></script>
+    <link rel="stylesheet" href="css/settings.css" />
+    <script src="js/click-sound.js" defer></script>
+    <script src="js/points.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1 class="shine">Payment</h1>
+        <nav>
+            <ul>
+                <li class="underline" id="glow"><a href="index.html">Home</a></li>
+                <li class="underline" id="glow"><a href="aboutme.html">About Me</a></li>
+                <li class="underline" id="glow"><a href="store.html">Store</a></li>
+                <li class="underline" id="glow"><a href="contact.html">Contact</a></li>
+                <li class="underline" id="glow"><a href="settings.html">Settings</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section class="two-column">
+        <form id="payment" method="post" action="store.html">
+            <fieldset id="billing">
+                <legend>Billing Information (required)</legend> <label for="firstBox">First Name</label> <input
+                    type="text" name="fName" id="name" id="firstBox" required> <label for="lastBox">Last Name</label>
+                <input type="text" name="lName" id="name" id="lastBox" required> <label for="streetBox">Street
+                    Address</label> <input type="text" name="street" id="address" id="streetBox" required> <label
+                    for="streetBox2">Street Address (2)</label> <input type="text" name="street2" id="streetBox2">
+                <label for="cityBox">City</label> <input type="text" name="city" id="address" id="cityBox" required>
+                <label for="stateBox">State</label> <input type="text" id="address" name="state" id="stateBox"
+                    list="stateList" required> <label for="zipBox">ZIP/Postal Code</label> <input type="text"
+                    id="address" name="zip" id="zipBox" pattern="^\d{5}(-\d{4})?$"> <label
+                    for="countryBox">Country</label> <input type="text" id="address" name="country" id="countryBox"
+                    value="United States" required> <label for="phoneBox">Phone</label> <input type="tel" id="phone"
+                    name="phone" id="phoneBox" pattern="^\d{10}$|^(\(\d{3}\)\s*)?\d{3}[\s-]?\d{4}$" required>
+            </fieldset> <datalist id="stateList">
+                <option value="AL">Alabama</option>
+                <option value="AK">Alaska</option>
+                <option value="AZ">Arizona</option>
+                <option value="AR">Arkansas</option>
+                <option value="CA">California</option>
+                <option value="CO">Colorado</option>
+                <option value="CT">Connecticut</option>
+                <option value="DE">Delaware</option>
+                <option value="FL">Florida</option>
+                <option value="GA">Georgia</option>
+                <option value="HI">Hawaii</option>
+                <option value="ID">Idaho</option>
+                <option value="IL">Illinois</option>
+                <option value="IN">Indiana</option>
+                <option value="IA">Iowa</option>
+                <option value="KS">Kansas</option>
+                <option value="KY">Kentucky</option>
+                <option value="LA">Louisiana</option>
+                <option value="ME">Maine</option>
+                <option value="MD">Maryland</option>
+                <option value="MA">Massachusetts</option>
+                <option value="MI">Michigan</option>
+                <option value="MN">Minnesota</option>
+                <option value="MS">Mississippi</option>
+                <option value="MO">Missouri</option>
+                <option value="MT">Montana</option>
+                <option value="NE">Nebraska</option>
+                <option value="NV">Nevada</option>
+                <option value="NH">New Hampshire</option>
+                <option value="NJ">New Jersey</option>
+                <option value="NM">New Mexico</option>
+                <option value="NY">New York</option>
+                <option value="NC">North Carolina</option>
+                <option value="ND">North Dakota</option>
+                <option value="OH">Ohio</option>
+                <option value="OK">Oklahoma</option>
+                <option value="OR">Oregon</option>
+                <option value="PA">Pennsylvania</option>
+                <option value="RI">Rhode Island</option>
+                <option value="SC">South Carolina</option>
+                <option value="SD">South Dakota</option>
+                <option value="TN">Tennessee</option>
+                <option value="TX">Texas</option>
+                <option value="UT">Utah</option>
+                <option value="VT">Vermont</option>
+                <option value="VA">Virginia</option>
+                <option value="WA">Washington</option>
+                <option value="WV">West Virginia</option>
+                <option value="WI">Wisconsin</option>
+                <option value="WY">Wyoming</option>
+            </datalist>
+            <fieldset id="creditCard">
+                <legend>Credit Card (required)</legend>
+                <fieldset> <label class="cardLabel"> <input type="radio" name="cCard" value="amex" required> <img
+                            src="images/sb_amex.png" alt="American Express"> </label> <label class="cardLabel"> <input
+                            type="radio" name="cCard" value="discover" required> <img src="images/sb_discover.png"
+                            alt="Discover"> </label> <label class="cardLabel"> <input type="radio" name="cCard"
+                            value="master" required> <img src="images/sb_master.png" alt="MasterCard"> </label> <label
+                        class="cardLabel"> <input type="radio" name="cCard" value="visa" required> <img
+                            src="images/sb_visa.png" alt="Visa"> </label> </fieldset> <label for="cardBox">Credit Card
+                    Number</label> <input type="text" name="cardNumber" id="card" id="cardBox"
+                    pattern="^(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|6(?:011|5[0-9][0-9])[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|(?:2131|1800|35\d{3})\d{11})$"
+                    required> <label for="monthList">Expiration Date</label> <select id="monthList" name="cardMonth"
+                    required>
+                    <option value="">--Month--</option>
+                    <option value="01">January (01)</option>
+                    <option value="02">February (02)</option>
+                    <option value="03">March (03)</option>
+                    <option value="04">April (04)</option>
+                    <option value="05">May (05)</option>
+                    <option value="06">June (06)</option>
+                    <option value="07">July (07)</option>
+                    <option value="08">August (08)</option>
+                    <option value="09">September (09)</option>
+                    <option value="10">October (10)</option>
+                    <option value="11">November (11)</option>
+                    <option value="12">December (12)</option>
+                </select> <select id="yearList" name="cardYear" required>
+                    <option value="">--Year--</option>
+                    <option value="2020">2020</option>
+                    <option value="2021">2021</option>
+                    <option value="2022">2022</option>
+                    <option value="2023">2023</option>
+                    <option value="2024">2024</option>
+                </select> <label for="cscBox">CSC</label> <input type="text" name="csc" id="cscBox" pattern="^\d{3}$"
+                    maxlength="3" placeholder="nnn" required>
+            </fieldset> <button class="next" type="submit"> <img src="images/sb_button.png" alt="next"> </button>
+        </form>
+
+        <aside class="receipt">
+            <h1>Payment Receipts</h1> <a href="prime.html"><button class="grow" id="Prime">Upgrade Plan For Faster
+                    Delivery</button></a><br> <br> Thank you for shopping at my store! Here is your complimentary free
+            movie: <!--print receipts here-->
+        </aside>
+    </section> <iframe width="560" height="315" src="https://www.youtube.com/embed/"
+        title="Thank You for Shopping at My Store!" frameborder="0"> </iframe> <a href="terms.html"><button
+            class="terms">Terms and Conditions</button></a>
+    <footer>
+        <p>2025 My Portfolio | Designed by Me</p>
+    </footer>
+</body>
+
+</html>

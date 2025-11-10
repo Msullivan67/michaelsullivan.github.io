@@ -1,0 +1,67 @@
+:root {
+  --bg-color: #0e141b;
+  --accent-color: #4da8da;
+  --text-color: #e8f0f2;
+  --muted-color: #9aa5b1;
+  --card-bg: #16202a;
+  --highlight: #5edfff;
+}
+
+.cursor-controls button.active {
+  box-shadow: 0 0 20px #5edfff;
+  background: rgba(94, 223, 255, 0.1);
+}
+
+
+.cursor-controls {
+  display: flex;
+  gap: 10px;
+  padding: 20px;
+}
+
+.cursor-controls button {
+  background: transparent;
+  border: 2px solid #5edfff;
+  color: #5edfff;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.cursor-controls button:hover {
+  box-shadow: 0 0 12px #5edfff;
+  transform: scale(1.08);
+}
+
+button[disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+  filter: grayscale(100%);
+  transform: scale(0.98);
+}
+
+button:not([disabled]) {
+  opacity: 1;
+  cursor: pointer;
+  filter: none;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+button:not([disabled]):active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 1000px) {
+  .settings-option {
+    display: none;
+  }
+ aside {
+    width: 80%;
+  }
+}
+
+h2 {
+  text-decoration: underline;
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+ <button id="music-toggle" class="music-btn">🔊</button>
+
+<audio id="bg-music" src="background/puh puh puh.m4a" loop autoplay muted></audio>
+
+
+<script>
+const music = document.getElementById("bg-music");
+const btn = document.getElementById("music-toggle");
+
+const savedTime = localStorage.getItem("musicTime");
+if (savedTime) {
+  music.currentTime = parseFloat(savedTime);
+}
+
+music.muted = true;
+music.play();
+
+let firstClick = true;
+
+btn.addEventListener("click", () => {
+  if (music.paused) {
+    music.play();
+    if (firstClick) {
+      music.muted = false;
+      firstClick = false;
+    }
+    btn.textContent = "🔊";
+  } else {
+    music.pause();
+    btn.textContent = "🔇";
+  }
+});
+
+window.addEventListener("beforeunload", () => {
+  localStorage.setItem("musicTime", music.currentTime);
+});
+</script>
+ <div>Clicks: <span id="click-count" class="counter">0</span></div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio Homepage">
+  <title>My Portfolio | Home</title>
+  <link  href="css/styles.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <link rel="icon"  href="images/Neon MS Monogram Design.png">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/music.css"/>
+  <script src="js/settings.js" defer></script>
+  <link rel="stylesheet" href="css/settings.css"/>
+   <script src="js/click-sound.js" defer></script>
+   <script src="js/points.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1 class="shine">Welcome</h1>
+    <nav>
+      <ul>
+        <li class="underline" id="glow"><a href="index.html" class="active">Home</a></li>
+        <li class="underline" id="glow"><a href="aboutme.html">About Me</a></li>
+        <li class="underline" id="glow"><a href="store.html">Store</a></li>
+        <li class="underline" id="glow"><a href="contact.html">Contact</a></li>
+        <li class="underline" id="glow"><a href="settings.html">Settings</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="content two-column" id="main-content">
+    <article>
+      <h2>Hi, I am Michael</h2>
+      <p>I'm a senior at Kettering Fairmont High School with a strong 
+        interest in technology and a background in competitive swimming. 
+        I'm currently part of a career tech program focused on 
+        information technology, which has helped me explore everything 
+        from hardware and software to problem-solving in real-world tech
+         environments. Outside of school, I’ve worked as a lifeguard, a 
+         job that taught me responsibility, quick thinking, and how to 
+         stay calm under pressure.</p>
+    </article>
+   
+    <img src="images/IMG_1307 (1).jpeg" alt="A picture of me"  id="GWOCme" />
+ 
+    <aside>
+       
+        <img src="images/IMG_3245.jpeg" alt="A picture of me"  id="Me" />
+      
+      
+    </aside>
+  </section>
+
+
+  <footer>
+    <p>2025 My Portfolio | Designed by Me</p>
+  </footer>
+</body>
+</html>

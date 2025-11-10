@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" >
+<button id="music-toggle" class="music-btn">🔊</button>
+
+<audio id="bg-music" src="background/puh puh puh.m4a" loop autoplay muted></audio>
+
+
+<script>
+const music = document.getElementById("bg-music");
+const btn = document.getElementById("music-toggle");
+
+const savedTime = localStorage.getItem("musicTime");
+if (savedTime) {
+  music.currentTime = parseFloat(savedTime);
+}
+
+music.muted = true;
+music.play();
+
+let firstClick = true;
+
+btn.addEventListener("click", () => {
+  if (music.paused) {
+    music.play();
+    if (firstClick) {
+      music.muted = false;
+      firstClick = false;
+    }
+    btn.textContent = "🔊";
+  } else {
+    music.pause();
+    btn.textContent = "🔇";
+  }
+});
+
+window.addEventListener("beforeunload", () => {
+  localStorage.setItem("musicTime", music.currentTime);
+});
+</script>
+ <div>Clicks: <span id="click-count" class="counter">0</span></div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio Homepage">
+  <title>My Portfolio | Home</title>
+  <link href="css/styles.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <script src="js/store.js" defer></script>
+  <link rel="stylesheet" href="css/store.css">
+ <link rel="icon"  href="images/Neon MS Monogram Design.png">
+  <script src="js/sb_script.js" defer></script>
+    <link rel="stylesheet" href="css/music.css"/>
+    <script src="js/settings.js" defer></script>
+  <link rel="stylesheet" href="css/settings.css"/>
+   <script src="js/click-sound.js" defer></script>
+   <script src="js/points.js" defer></script>
+</head>
+
+<body>
+  <header>
+    <h1 class="shine">MERCH!!!!!!!</h1>
+    <nav>
+      <ul>
+        <li class="underline" id="glow"><a href="index.html">Home</a></li>
+        <li class="underline" id="glow"><a href="aboutme.html">About Me</a></li>
+        <li class="underline" id="glow"><a href="store.html" class="active">Store</a></li>
+        <li class="underline" id="glow"><a href="contact.html">Contact</a></li>
+        <li class="underline" id="glow"><a href="settings.html">Settings</a></li>
+      </ul>
+    </nav>
+  </header>
+  <figure>
+  
+  <section class="store-grid">
+    <div class="product-card">
+      
+      <img src="images/Screenshot 2025-10-23 083135.png" alt="Fridge Magnet" class="product">
+     
+      <div class="product-info">
+        <span class="price">$29.99</span>
+        <label class="item"><figcaption>Fridge Magnet</figcaption></label>
+        <label>
+          <input type="checkbox" class="select-item"> Select
+        </label>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="images/Screenshot 2025-10-23 085517.png" alt="Premium Aviators Worn By Michael" class="product">
+      <div class="product-info">
+        <span class="price">$139.99</span>
+        <label class="item">Premium Aviators Worn By Michael</label>
+        <label>
+          <input type="checkbox" class="select-item"> Select
+        </label>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="images/Screenshot 2025-10-23 122506.png" alt="Premium Tux Worn By Michael" class="product">
+      <div class="product-info">
+        <span class="price">$399.99</span>
+        <label class="item">Premium Tux Worn By Michael (woman not included)</label>
+        <label>
+          <input type="checkbox" class="select-item"> Select
+        </label>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="images/Black Shirt.png" alt="t-shirt" class="product">
+      <div class="product-info">
+        <span class="price">$39.99</span>
+        <label class="item">Premium T-Shirt</label>
+        <label>
+          <input type="checkbox" class="select-item"> Select
+        </label>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="images/Screenshot 2025-10-23 132904.png" alt="hoodie" class="product">
+      <div class="product-info">
+        <span class="price">$59.99</span>
+        <label class="item">Premium Hoodie</label>
+        <label>
+          <input type="checkbox" class="select-item"> Select
+        </label>
+      </div>
+    </div>
+
+<div class="product-card">
+      <img src="images/Screenshot 2025-10-24 081633.png" alt="body pillow" class="product">
+      <div class="product-info">
+        <span class="price">$119.99</span>
+        <label class="item">Premium Body pillow</label>
+        <label>
+          <input type="checkbox" class="select-item"> Select
+        </label>
+      </div>
+    </div>
+
+    <!-- Add more product cards as needed -->
+  </section>
+</figure>
+  <a href="payment.html"><button id="checkout-btn" type="button">Checkout</button></a>
+  <footer>
+    <p>2025 My Portfolio | Designed by Me</p>
+  </footer>

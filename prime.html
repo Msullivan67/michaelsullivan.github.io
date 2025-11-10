@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <button id="music-toggle" class="music-btn">🔊</button>
+
+<audio id="bg-music" src="background/puh puh puh.m4a" loop autoplay muted></audio>
+
+
+<script>
+const music = document.getElementById("bg-music");
+const btn = document.getElementById("music-toggle");
+
+const savedTime = localStorage.getItem("musicTime");
+if (savedTime) {
+  music.currentTime = parseFloat(savedTime);
+}
+
+music.muted = true;
+music.play();
+
+let firstClick = true;
+
+btn.addEventListener("click", () => {
+  if (music.paused) {
+    music.play();
+    if (firstClick) {
+      music.muted = false;
+      firstClick = false;
+    }
+    btn.textContent = "🔊";
+  } else {
+    music.pause();
+    btn.textContent = "🔇";
+  }
+});
+
+window.addEventListener("beforeunload", () => {
+  localStorage.setItem("musicTime", music.currentTime);
+});
+</script>
+ <div>Clicks: <span id="click-count" class="counter">0</span></div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio Homepage">
+  <title>Store | prime</title>
+  <link  href="css/styles.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <link rel="icon"  href="images/Neon MS Monogram Design.png">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/prime.css"/>
+   <link rel="stylesheet" href="css/store.css">
+   <script src="js/prime.js" defer></script>
+     <link rel="stylesheet" href="css/music.css"/>
+     <script src="js/settings.js" defer></script>
+  <link rel="stylesheet" href="css/settings.css"/>
+   <script src="js/click-sound.js" defer></script>
+   <script src="js/points.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1 class="shine">Upgrade For Faster Delivery</h1>
+    
+    <nav>
+      <ul>
+        <li class="underline" id="glow"><a href="index.html">Home</a></li>
+        <li class="underline" id="glow"><a href="aboutme.html">About Me</a></li>
+        <li class="underline" id="glow"><a href="store.html">Store</a></li>
+        <li class="underline" id="glow"><a href="contact.html">Contact</a></li>
+        <li class="underline" id="glow"><a href="settings.html">Settings</a></li>
+      </ul>
+    </nav>
+    <h2>Select One</h2>
+  </header>
+  <Section class="store-grid">
+    <div class="product-card">
+        <h1>$0 Noob</h1>
+        <h2>Mailman Gary:</h2>
+    <img src="images/Untitled.png" alt="A picture of mailman" id="mailman" />
+    <h2>Route</h2>
+    <img src="images/Screenshot 2025-10-24 130838.png" alt="A picture of route" id="route" />
+    <h2>Delivery Time: 67 years</h2>
+    <label>
+          <input type="radio" class="select-item" > Select
+        </label>
+        
+</div>
+<div class="product-card">
+        <h1>$50,000/month Pro</h1>
+        <h2>Mailman Larry:</h2>
+    <img src="images/ChatGPT Image Oct 28, 2025, 02_49_55 PM.png" alt="A picture of mailman" id="mailman" />
+    <h2>Route</h2>
+    <img src="images/larry.png" alt="A picture of route" id="route" />
+<h2>Delivery Time: 41 years</h2>
+    <label>
+          <input type="radio" class="select-item" > Select
+        </label>
+</div>
+<div class="product-card">
+        <h1>$50,000,000/month Hacker</h1>
+        <h2>Mailman Jerry:</h2>
+    <img src="images/ChatGPT Image Oct 28, 2025, 02_36_14 PM.png" alt="A picture of mailman" id="mailman" />
+    <h2>Route</h2>
+    <img src="images/hacker.png" alt="A picture of route" id="route" />
+    <h2>Delivery Time: 20 years</h2>
+    <label>
+          <input type="radio" class="select-item"  > Select
+        </label>
+</div>
+<div class="product-card">
+        <h1>Everything you own/month God</h1>
+        <h2>Mailman Perry:</h2>
+    <img src="images/ChatGPT Image Oct 29, 2025, 08_42_38 AM.png" alt="A picture of mailman" id="mailman" />
+    <h2>Route</h2>
+    <img src="images/god.png" alt="A picture of route" id="route" />
+    <h2>Delivery Time: Whenever Perry Decides</h2>
+    <label>
+          <input type="radio" class="select-item" > Select
+        </label>
+</div>
+
+  </Section>
+  <a href="payment.html"><button id="back-btn" class="grow" type="button">Choose Plan</button></a>
+  <footer>
+    <p>2025 My Portfolio | Designed by Me</p>
+  </footer>
+</body>
+</html>

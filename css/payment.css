@@ -1,0 +1,139 @@
+@charset "utf-8";
+
+@import url(../css/animations.css);
+
+:root {
+  --bg-color: #0e141b;
+  --accent-color: #4da8da;
+  --text-color: #e8f0f2;
+  --muted-color: #9aa5b1;
+  --card-bg: #16202a;
+  --highlight: #5edfff;
+}
+
+body {
+  font-family: sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  margin: 0;
+  line-height: 1.6;
+}
+
+header {
+  background: linear-gradient(90deg, #081018, #1c2833);
+  color: var(--highlight);
+  text-align: center;
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+nav li {
+  margin: 0.5rem 1rem;
+  font-weight: bolder;
+  
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text-color);
+  transition: color 0.3s, border-bottom 0.3s;
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: #0a0f14;
+  color: var(--muted-color);
+  font-size: 0.9rem;
+  border-top: 1px solid #222;
+}
+
+
+.two-column {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+aside {
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 768px) {
+  .two-column {
+    flex-direction: column;
+  }
+  iframe {
+    display: none;
+  }
+}
+
+ol {
+  list-style-position: inside;
+}
+
+ol li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+ol li::marker {
+  font-weight: bold;
+  color: #333;
+}
+
+iframe {
+  position: absolute;
+  top: 350px;
+  right: 200px;
+  width: 30%;
+  height: 30%;
+}
+
+#route-btn {
+  display: block;
+  margin: 2rem auto;
+  padding: 0.75rem 2rem;
+  background-color: #0078ff;
+  color: black;
+  font-weight: bold;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  text-decoration: none;
+}
+
+#Prime {
+  display: block;
+  margin: 2rem auto;
+  padding: 0.75rem 2rem;
+  background-color: #0078ff;
+  color: black;
+  font-weight: bold;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  text-decoration: none;
+  
+}
+
+#Prime:hover {
+  background: var(--highlight);
+}

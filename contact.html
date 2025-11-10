@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<button id="music-toggle" class="music-btn">🔊</button>
+
+<audio id="bg-music" src="background/puh puh puh.m4a" loop autoplay muted></audio>
+
+
+<script>
+const music = document.getElementById("bg-music");
+const btn = document.getElementById("music-toggle");
+
+const savedTime = localStorage.getItem("musicTime");
+if (savedTime) {
+  music.currentTime = parseFloat(savedTime);
+}
+
+music.muted = true;
+music.play();
+
+let firstClick = true;
+
+btn.addEventListener("click", () => {
+  if (music.paused) {
+    music.play();
+    if (firstClick) {
+      music.muted = false;
+      firstClick = false;
+    }
+    btn.textContent = "🔊";
+  } else {
+    music.pause();
+    btn.textContent = "🔇";
+  }
+});
+
+window.addEventListener("beforeunload", () => {
+  localStorage.setItem("musicTime", music.currentTime);
+});
+</script>
+ <div>Clicks: <span id="click-count" class="counter">0</span></div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Service</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/script.js" defer></script>
+    <link rel="icon"  href="images/Neon MS Monogram Design.png">
+      <link rel="stylesheet" href="css/music.css"/>
+      <script src="js/settings.js" defer></script>
+  <link rel="stylesheet" href="css/settings.css"/>
+ <script src="js/click-sound.js" defer></script>
+ <script src="js/points.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1 class="shine">Customer Service</h1>
+        <nav>
+            <ul>
+                <li class="underline" id="glow"><a href="index.html">Home</a></li>
+                <li class="underline" id="glow"><a href="aboutme.html">About Me</a></li>
+                <li class="underline" id="glow"><a href="store.html">Store</a></li>
+                <li class="underline" id="glow"><a href="contact.html" class="active">Contact</a></li>
+                <li class="underline" id="glow"><a href="settings.html">Settings</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="content">
+        <h2>Contact Information</h2>
+        <form>
+            <label>Name:
+                <input type="text" name="name" required>
+            </label>
+            <label>Email:
+                <input type="email" name="email" required>
+            </label>
+            <label>Phone:
+                <input type="tel" name="phone">
+            </label>
+
+            <fieldset>
+                <legend>How did you hear about me?</legend>
+                <label><input type="radio" name="source" value="friend"> Friend</label>
+                <label><input type="radio" name="source" value="social"> Social Media</label>
+                <label><input type="radio" name="source" value="other"> Other</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>How was this website?</legend>
+                <label><input type="checkbox" name="interest" value="good"> Good</label>
+                <label><input type="checkbox" name="interest" value="mid">mid</label>
+                <label><input type="checkbox" name="interest" value="bad"> bad</label>
+            </fieldset>
+
+            <label>Message:
+                <textarea name="message" rows="4"></textarea>
+            </label>
+
+            <button type="submit">Submit</button>
+            <button type="reset">Reset</button>
+        </form>
+    </section>
+<section class="content">
+    <body>
+        <table>
+            <caption>Hours</caption>
+            <colgroup>
+                <col id="hours" />
+                <col class="days" />
+                <col class="days" />
+                <col class="days" />
+                <col class="days" />
+                <col class="days" />
+                <col class="days" />
+                <col class="days" />
+            </colgroup>
+            <thead>
+                <tr>
+                    <th>Hour</th>
+                    <th>Mon</th>
+                    <th>Tue</th>
+                    <th>Wed</th>
+                    <th>Thu</th>
+                    <th>Fri</th>
+                    <th>Sat</th>
+                    <th>Sun</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th>7:00am</th>
+                    <td colspan="5">Going to School/Advisory</td>
+                    <td colspan="2">Open</td>
+                </tr>
+                <tr>
+                    <th>8:00am</th>
+                    <td colspan="5">Study Hall</td>
+                    <td colspan="2">Open</td>
+                </tr>
+                <tr>
+                    <th>9:00am</th>
+                    <td colspan="5">Statistics</td>
+                    <td colspan="2">Open</td>
+                </tr>
+                <tr>
+                    <th>10:00am</th>
+                    <td colspan="5">Calculus</td>
+                    <td colspan="2">Open</td>
+                </tr>
+                <tr>
+                    <th>11:00am</th>
+                    <td colspan="5">English</td>
+                    <td colspan="2">Open</td>
+                </tr>
+                <tr>
+                    <th>12:00am</th>
+                    <td colspan="5">Lunch/CTC</td>
+                    <td colspan="2">Open</td>
+                </tr>
+                <tr>
+                    <th>1:00pm</th>
+                    <td colspan="5">CTC</td>
+                    <td colspan="2">Open</td>
+                </tr>
+                <tr>
+                    <th>2:00pm</th>
+                    <td colspan="5">CTC</td>
+                    <td colspan="2">Open</td>
+                </tr>
+                <tr>
+                    <th>3:00pm</th>
+                    <td colspan="6">Open</td>
+                    <td>Swim practice</td>
+                </tr>
+                <tr>
+                    <th>4:00pm</th>
+                    <td colspan="4">Open</td>
+                    <td>Swim practice</td>
+                    <td>Open</td>
+                    <td>Swim practice</td>
+                </tr>
+                <tr>
+                    <th>5:00pm</th>
+                    <td colspan="4">Open</td>
+                    <td>Swim practice</td>
+                    <td>Open</td>
+                    <td>Swim practice</td>
+                </tr>
+                <tr>
+                    <th>6:00pm</th>
+                    <td colspan="5">Open</td>
+                    <td>Open</td>
+                    <td>Swim practice</td>
+                </tr>
+                <tr>
+                    <th>7:00pm</th>
+                    <td colspan="4">Swim practice</td>
+                    <td colspan="3">Open</td>
+                </tr>
+                <tr>
+                    <th>8:00pm</th>
+                    <td colspan="4">Swim practice</td>
+                    <td colspan="3">Open</td>
+                </tr>
+                <tr>
+                    <th>9:00pm</th>
+                    <td colspan="4">Swim practice</td>
+                    <td colspan="3">Open</td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</section>
+</html>
+<footer>
+    <p>2025 My Portfolio</p>
+</footer>
+</body>
+
+</html>

@@ -1,0 +1,13 @@
+body {
+  background: white;
+  color: black;
+  font-family: serif;
+}
+
+nav, footer {
+  display: none;
+}
+
+a::after {
+  content: " (" attr(href) ")";
+}

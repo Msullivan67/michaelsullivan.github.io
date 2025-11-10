@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+ <button id="music-toggle" class="music-btn">🔊</button>
+
+<audio id="bg-music" src="background/puh puh puh.m4a" loop autoplay muted></audio>
+
+
+<script>
+const music = document.getElementById("bg-music");
+const btn = document.getElementById("music-toggle");
+
+const savedTime = localStorage.getItem("musicTime");
+if (savedTime) {
+  music.currentTime = parseFloat(savedTime);
+}
+
+music.muted = true;
+music.play();
+
+let firstClick = true;
+
+btn.addEventListener("click", () => {
+  if (music.paused) {
+    music.play();
+    if (firstClick) {
+      music.muted = false;
+      firstClick = false;
+    }
+    btn.textContent = "🔊";
+  } else {
+    music.pause();
+    btn.textContent = "🔇";
+  }
+});
+
+window.addEventListener("beforeunload", () => {
+  localStorage.setItem("musicTime", music.currentTime);
+});
+</script>
+ <div>Clicks: <span id="click-count" class="counter">0</span></div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio Homepage">
+  <title>My Portfolio | Settings</title>
+  <link  href="css/styles.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <link rel="icon"  href="images/Neon MS Monogram Design.png"/>
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/music.css"/>
+<link rel="stylesheet" href="css/settings.css"/>
+<script src="js/settings.js" defer></script>
+ <script src="js/click-sound.js" defer></script>
+ <script src="js/points.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1 class="shine">Settings</h1>
+    <nav>
+      <ul>
+        <li class="underline" id="glow"><a href="index.html" >Home</a></li>
+        <li class="underline" id="glow"><a href="aboutme.html">About Me</a></li>
+        <li class="underline" id="glow"><a href="store.html">Store</a></li>
+        <li class="underline" id="glow"><a href="contact.html">Contact</a></li>
+        <li class="underline" id="glow"><a href="settings.html" class="active">Settings</a></li>
+      </ul>
+    </nav>
+  </header>
+<section class="content two-column" id="main-content">
+    <article class="settings-option">
+      <h2>Cursor Settings</h2>
+     <div class="cursor-controls">
+  <button data-cursor="auto">Default</button><br>
+  <br>
+  <button data-id="myface" data-name="My Face (300)" data-cost="300" data-cursor="images/cursor-myface.ico">My Face (300 clicks)</button><br>
+  <br>
+  <button data-id="glasses" data-name="Glasses (300)" data-cost="300" data-cursor="images/cursor-glasses.png">Glasses (300 clicks)</button><br>
+  <br>
+  <button data-id="suit" data-name="Suit (300)" data-cost="300" data-cursor="images/cursor-suit.jpeg">Suit (300 clicks)</button><br>
+  <br>
+  <button data-id="pillow" data-name="Isaac's fav pillow (300)" data-cost="300" data-cursor="images/cursor-pillow.png">Isaac's fav pillow (300 clicks)</button><br>
+  <br>
+  <button data-id="special" data-name="Connor special (300)" data-cost="300" data-cursor="images/special.png">Connor special (300 clicks)</button><br>
+<br>
+</div>
+</article>
+<aside>
+<h2>Click Sound Settings</h2>
+<button class="change-sound">Default</button> <br>
+<br>
+<button class="change-sound" data-id="Oof" data-sound="sound1" data-name="Oof (300 clicks)" data-cost="300">Oof (300 clicks)</button><br>
+<br>
+<button class="change-sound" data-id="Rick" data-sound="sound2" data-name="Rick (300 clicks)" data-cost="300">Rick (300 clicks)</button><br>
+<br>
+<button class="change-sound" data-id="Switch" data-sound="sound3" data-name="Switch (300 clicks)" data-cost="300">Switch (300 clicks)</button><br>
+<br>
+<button class="change-sound" data-id="Wii" data-sound="sound4" data-name="Wii (300 clicks)" data-cost="300">Wii (300 clicks)</button><br>
+<br>
+<button class="change-sound" data-id="Ball" data-sound="sound5" data-name="Ball (300 clicks)" data-cost="300">Ball (300 clicks)</button><br>
+<br>
+<button class="change-sound" data-id="Nioce" data-sound="sound6" data-name="Nioce (300 clicks)" data-cost="300">Nioce (300 clicks)</button><br>
+</aside>
+</section>
+</body>
+</html>
